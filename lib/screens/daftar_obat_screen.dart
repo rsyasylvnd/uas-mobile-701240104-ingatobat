@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/obat_provider.dart';
+import 'form_obat_screen.dart';
 
 class DaftarObatScreen extends StatelessWidget {
   const DaftarObatScreen({super.key});
@@ -13,6 +14,15 @@ class DaftarObatScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('IngatObat')),
       body: _isi(provider),
+            floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const FormObatScreen()),
+          );
+        },
+        child: const Icon(Icons.add),
+      ),
     );
   }
 

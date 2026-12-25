@@ -21,7 +21,15 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'IngatObat',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.teal,
+        scaffoldBackgroundColor: const Color(0xFFF1F8F6),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFCDEAE4),
+          foregroundColor: Colors.black,
+        ),
+      ),
       home: const DaftarObatScreen(),
     );
   }
