@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/obat_provider.dart';
+import 'detail_obat_screen.dart';
 import 'form_obat_screen.dart';
 
 class DaftarObatScreen extends StatelessWidget {
@@ -14,7 +15,7 @@ class DaftarObatScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('IngatObat')),
       body: _isi(provider),
-            floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.push(
             context,
@@ -45,6 +46,14 @@ class DaftarObatScreen extends StatelessWidget {
           title: Text(obat.nama),
           subtitle: Text(obat.dosis),
           trailing: Text(obat.jam),
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => DetailObatScreen(obatId: obat.id!),
+              ),
+            );
+          },
         );
       },
     );

@@ -5,7 +5,9 @@ import '../models/obat.dart';
 import '../providers/obat_provider.dart';
 
 class FormObatScreen extends StatefulWidget {
-  const FormObatScreen({super.key});
+  final Obat? obat;
+
+  const FormObatScreen({super.key, this.obat});
 
   @override
   State<FormObatScreen> createState() => _FormObatScreenState();
@@ -17,6 +19,18 @@ class _FormObatScreenState extends State<FormObatScreen> {
   final _dosis = TextEditingController();
   final _jam = TextEditingController();
   final _catatan = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final obat = widget.obat;
+    if (obat != null) {
+      _nama.text = obat.nama;
+      _dosis.text = obat.dosis;
+      _jam.text = obat.jam;
+      _catatan.text = obat.catatan;
+    }
+  }
 
   @override
   void dispose() {
@@ -40,14 +54,19 @@ class _FormObatScreenState extends State<FormObatScreen> {
 
   Future<void> _simpan() async {
     if (!_formKey.currentState!.validate()) return;
-    await context.read<ObatProvider>().tambah(
-          Obat(
-            nama: _nama.text.trim(),
-            dosis: _dosis.text.trim(),
-            jam: _jam.text,
-            catatan: _catatan.text.trim(),
-          ),
-        );
+    final data = Obat(
+      id: widget.obat?.id,
+      nama: _nama.text.trim(),
+      dosis: _dosis.text.trim(),
+      jam: _jam.text,
+      catatan: _catatan.text.trim(),
+    );
+    final provider = context.read<ObatProvider>();
+    if (widget.obat == null) {
+      await provider.tambah(data);
+    } else {
+      await provider.ubah(data);
+    }
     if (!mounted) return;
     Navigator.pop(context);
   }
@@ -60,7 +79,9 @@ class _FormObatScreenState extends State<FormObatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Tambah Obat')),
+      appBar: AppBar(
+        title: Text(widget.obat == null ? 'Tambah Obat' : 'Ubah Obat'),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
