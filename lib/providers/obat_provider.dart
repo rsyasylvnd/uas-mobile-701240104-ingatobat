@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../models/obat.dart';
 import '../models/riwayat.dart';
 import '../services/database_helper.dart';
+import '../services/notifikasi_service.dart';
 
 class ObatProvider extends ChangeNotifier {
   final DatabaseHelper _db = DatabaseHelper();
@@ -26,6 +27,14 @@ class ObatProvider extends ChangeNotifier {
 
     sedangMemuat = false;
     notifyListeners();
+
+    if (pesanError == null) {
+      try {
+        await NotifikasiService.jadwalkanSemua(daftar);
+      } catch (e) {
+        debugPrint('Gagal menjadwalkan pengingat: $e');
+      }
+    }
   }
 
   Future<void> tambah(Obat obat) async {

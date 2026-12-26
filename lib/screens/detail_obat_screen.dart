@@ -58,12 +58,11 @@ class DetailObatScreen extends StatelessWidget {
           for (final jam in obat.jam.split(', '))
             ListTile(
               title: Text('Jadwal $jam'),
-              trailing: provider.sudahDiminum(obat, jam)
-                  ? const Chip(label: Text('Sudah diminum'))
-                  : FilledButton(
-                      onPressed: () => provider.catatMinum(obat, jam),
-                      child: const Text('Sudah diminum?'),
-                    ),
+              trailing: Chip(
+                label: Text(provider.sudahDiminum(obat, jam)
+                    ? 'Sudah diminum'
+                    : 'Belum diminum'),
+              ),
             ),
           const SizedBox(height: 24),
           FilledButton(

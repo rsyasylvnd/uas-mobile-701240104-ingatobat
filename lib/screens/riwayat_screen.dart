@@ -51,15 +51,31 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
                     itemCount: hasil.length,
                     itemBuilder: (context, index) {
                       final r = hasil[index];
-                      final waktu = DateTime.parse(r.waktu);
-                      final pukul = r.waktu.substring(11, 16);
-                      return ListTile(
-                        leading: const Icon(Icons.check_circle),
-                        title: Text(r.namaObat),
-                        subtitle: Text(
-                          '${_tanggalLengkap(waktu)}\n${r.dosis}, jadwal ${r.jadwal}',
-                        ),
-                        trailing: Text(pukul),
+                      final tanggal = r.waktu.substring(0, 10);
+                      final hariBaru = index == 0 ||
+                          hasil[index - 1].waktu.substring(0, 10) != tanggal;
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (hariBaru) ...[
+                            if (index > 0) const Divider(thickness: 1),
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                              child: Text(
+                                _tanggalLengkap(DateTime.parse(r.waktu)),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                          ListTile(
+                            leading: const Icon(Icons.check_circle),
+                            title: Text(r.namaObat),
+                            subtitle: Text('${r.dosis}, jadwal ${r.jadwal}'),
+                            trailing: Text(r.waktu.substring(11, 16)),
+                          ),
+                        ],
                       );
                     },
                   ),
