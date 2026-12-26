@@ -35,7 +35,8 @@ class DetailObatScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cocok = context.watch<ObatProvider>().daftar.where((o) => o.id == obatId);
+    final provider = context.watch<ObatProvider>();
+    final cocok = provider.daftar.where((o) => o.id == obatId);
 
     if (cocok.isEmpty) {
       return Scaffold(appBar: AppBar(title: const Text('Detail Obat')));
@@ -49,11 +50,21 @@ class DetailObatScreen extends StatelessWidget {
         children: [
           ListTile(title: const Text('Nama obat'), subtitle: Text(obat.nama)),
           ListTile(title: const Text('Dosis'), subtitle: Text(obat.dosis)),
-          ListTile(title: const Text('Jam minum'), subtitle: Text(obat.jam)),
           ListTile(
             title: const Text('Catatan'),
             subtitle: Text(obat.catatan.isEmpty ? '-' : obat.catatan),
           ),
+          const Divider(),
+          for (final jam in obat.jam.split(', '))
+            ListTile(
+              title: Text('Jadwal $jam'),
+              trailing: provider.sudahDiminum(obat, jam)
+                  ? const Chip(label: Text('Sudah diminum'))
+                  : FilledButton(
+                      onPressed: () => provider.catatMinum(obat, jam),
+                      child: const Text('Sudah diminum?'),
+                    ),
+            ),
           const SizedBox(height: 24),
           FilledButton(
             onPressed: () {

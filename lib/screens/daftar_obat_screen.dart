@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/obat_provider.dart';
 import 'detail_obat_screen.dart';
 import 'form_obat_screen.dart';
+import 'riwayat_screen.dart';
 
 class DaftarObatScreen extends StatelessWidget {
   const DaftarObatScreen({super.key});
@@ -13,7 +14,20 @@ class DaftarObatScreen extends StatelessWidget {
     final provider = context.watch<ObatProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('IngatObat')),
+      appBar: AppBar(
+        title: const Text('IngatObat'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.history),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const RiwayatScreen()),
+              );
+            },
+          ),
+        ],
+      ),
       body: _isi(provider),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
