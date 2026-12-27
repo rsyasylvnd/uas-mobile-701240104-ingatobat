@@ -56,7 +56,7 @@ class DaftarObatScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.medication_liquid, size: 96, color: Color(0xFF7A9E7E)),
+            Icon(Icons.medication_liquid, size: 96, color: Color(0xFF2E8B6A)),
             SizedBox(height: 12),
             Text('Belum ada obat', style: TextStyle(fontSize: 18)),
             SizedBox(height: 4),
@@ -77,7 +77,7 @@ class DaftarObatScreen extends StatelessWidget {
     return Card(
       color: _warna[obat.id! % _warna.length],
       elevation: 0,
-      margin: const EdgeInsets.only(bottom: 16),
+      margin: const EdgeInsets.only(bottom: 24),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: ListTile(
         contentPadding:
@@ -88,7 +88,7 @@ class DaftarObatScreen extends StatelessWidget {
           child: Icon(Icons.medication, color: Color(0xFF5F7F63)),
         ),
         title: Padding(
-          padding: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.only(bottom: 20),
           child: Text(
             obat.nama,
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
