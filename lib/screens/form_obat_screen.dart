@@ -104,7 +104,7 @@ class _FormObatScreenState extends State<FormObatScreen> {
               decoration: const InputDecoration(labelText: 'Nama obat'),
               validator: _wajib,
             ),
-            TextFormField(
+            const SizedBox(height: 24), TextFormField(
               controller: _dosis,
               decoration: const InputDecoration(labelText: 'Dosis, contoh: 1 tablet'),
               validator: _wajib,

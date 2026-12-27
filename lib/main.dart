@@ -91,17 +91,43 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const sage = Color(0xFFC6F3DF);
+    final bentuk = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+    );
     return MaterialApp(
       navigatorKey: navigatorKey,
       title: 'IngatObat',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: Colors.teal,
-        scaffoldBackgroundColor: const Color(0xFFF1F8F6),
+        colorSchemeSeed: const Color(0xFF2E8B6A),
+        scaffoldBackgroundColor: const Color(0xFFFAFBF8),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFCDEAE4),
+          backgroundColor: Color(0xFFC6F3DF),
           foregroundColor: Colors.black,
+          centerTitle: true,
+        ),
+        floatingActionButtonTheme: const FloatingActionButtonThemeData(
+          backgroundColor: sage,
+          foregroundColor: Colors.black,
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            backgroundColor: sage,
+            foregroundColor: Colors.black,
+            shape: bentuk,
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(shape: bentuk),
         ),
       ),
       home: const DaftarObatScreen(),
