@@ -83,4 +83,4 @@ Sumber gambar ikon: dibuat menggunakan alat AI (ChatGPT).
 ## Unduhan dan Video
 
 - [Unduh APK](https://github.com/rsyasylvnd/uas-mobile-701240104-ingatobat/releases/download/v1.0.0/IngatObat_701240104_v1.0.0.apk)
-- Video penjelasan: 
+- [Video penjelasan](https://youtu.be/K-v2z7Md_Kc)
